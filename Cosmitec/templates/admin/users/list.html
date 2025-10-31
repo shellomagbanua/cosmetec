@@ -1,0 +1,243 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Users - Cosmitec{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <!-- Header Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden fade-in-up">
+                <div class="card-body p-5" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h1 class="text-white fw-bold mb-3">
+                                <i class="fas fa-users me-3"></i>
+                                Manage Users
+                            </h1>
+                            <p class="text-white-50 fs-5 mb-0">View and manage user accounts and permissions</p>
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <i class="fas fa-user-cog fa-5x text-white opacity-75 pulse"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row mb-5">
+        <div class="col-12 col-md-6 col-xl-3 mb-4">
+            <div class="card border-0 shadow-lg h-100 fade-in-up" style="animation-delay: 0.1s;">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center">
+                        <div class="rounded-circle p-3 me-3" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                            <i class="fas fa-users fa-2x text-white"></i>
+                        </div>
+                        <div>
+                            <h6 class="text-muted mb-1 fw-medium">Total Users</h6>
+                            <h4 class="mb-0 fw-bold text-success">{{ users|length }}</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-12 col-md-6 col-xl-3 mb-4">
+            <div class="card border-0 shadow-lg h-100 fade-in-up" style="animation-delay: 0.2s;">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center">
+                        <div class="rounded-circle p-3 me-3" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <i class="fas fa-crown fa-2x text-white"></i>
+                        </div>
+                        <div>
+                            <h6 class="text-muted mb-1 fw-medium">Admins</h6>
+                            <h4 class="mb-0 fw-bold text-primary">{{ users|length|add:"-1" }}</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-xl-3 mb-4">
+            <div class="card border-0 shadow-lg h-100 fade-in-up" style="animation-delay: 0.3s;">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center">
+                        <div class="rounded-circle p-3 me-3" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                            <i class="fas fa-exclamation-triangle fa-2x text-white"></i>
+                        </div>
+                        <div>
+                            <h6 class="text-muted mb-1 fw-medium">Allergy Risk</h6>
+                            <h4 class="mb-0 fw-bold text-danger">{{ users|length|add:"-1" }}</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-xl-3 mb-4">
+            <div class="card border-0 shadow-lg h-100 fade-in-up" style="animation-delay: 0.4s;">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center">
+                        <div class="rounded-circle p-3 me-3" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                            <i class="fas fa-check-circle fa-2x text-white"></i>
+                        </div>
+                        <div>
+                            <h6 class="text-muted mb-1 fw-medium">Active Users</h6>
+                            <h4 class="mb-0 fw-bold text-info">{{ users|length }}</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Users Table -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden fade-in-up" style="animation-delay: 0.5s;">
+                <div class="card-header bg-white py-4">
+                    <h3 class="mb-0 fw-bold text-primary">
+                        <i class="fas fa-list me-2"></i>
+                        User Management
+                    </h3>
+                </div>
+                <div class="card-body p-0">
+                    {% if users %}
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th class="px-4 py-3">User Details</th>
+                                    <th class="px-4 py-3 text-center">Role</th>
+                                    <th class="px-4 py-3 text-center">Allergy Risk</th>
+                                    <th class="px-4 py-3 text-center">Status</th>
+                                    <th class="px-4 py-3 text-center">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for u in users %}
+                                <tr>
+                                    <td class="px-4 py-3">
+                                        <div class="d-flex align-items-center">
+                                            <div class="rounded-circle p-2 me-3" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                                                <i class="fas fa-user text-white"></i>
+                                            </div>
+                                            <div>
+                                                <h6 class="fw-bold mb-1">{{ u.full_name|default:u.email }}</h6>
+                                                <small class="text-muted">{{ u.email }}</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-3 text-center">
+                                        {% if u.role == 'ADMIN' %}
+                                            <span class="badge bg-primary fs-6">
+                                                <i class="fas fa-crown me-1"></i>Admin
+                                            </span>
+                                        {% else %}
+                                            <span class="badge bg-info fs-6">
+                                                <i class="fas fa-user me-1"></i>User
+                                            </span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="px-4 py-3 text-center">
+                                        {% if u.is_profile_allergy_risk %}
+                                            <span class="badge bg-danger fs-6">
+                                                <i class="fas fa-exclamation-triangle me-1"></i>High Risk
+                                            </span>
+                                        {% else %}
+                                            <span class="badge bg-success fs-6">
+                                                <i class="fas fa-check me-1"></i>Low Risk
+                                            </span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="px-4 py-3 text-center">
+                                        <span class="badge bg-success">Active</span>
+                                    </td>
+                                    <td class="px-4 py-3 text-center">
+                                        <a href="{% url 'admin_users:edit' u.user_id %}" class="btn btn-outline-primary btn-sm">
+                                            <i class="fas fa-edit me-1"></i>Edit
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-5">
+                        <i class="fas fa-users-slash fa-4x text-muted mb-3"></i>
+                        <h4 class="text-muted fw-bold">No Users Found</h4>
+                        <p class="text-muted">No users are registered in the system</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+    opacity: 0;
+}
+
+.table th {
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    color: white;
+    border: none;
+    font-weight: 600;
+}
+
+.table td {
+    border: none;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.table tbody tr:hover {
+    background: rgba(67, 233, 123, 0.05);
+}
+
+.badge {
+    font-size: 0.875rem;
+    padding: 0.5rem 0.75rem;
+}
+
+.btn-outline-primary {
+    border: 2px solid #43e97b;
+    color: #43e97b;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-primary:hover {
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(67, 233, 123, 0.4);
+}
+</style>
+{% endblock %}

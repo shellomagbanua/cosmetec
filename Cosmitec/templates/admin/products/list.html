@@ -1,0 +1,216 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Products - Cosmitec{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <!-- Header Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden fade-in-up">
+                <div class="card-body p-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h1 class="text-white fw-bold mb-3">
+                                <i class="fas fa-box me-3"></i>
+                                Manage Products
+                            </h1>
+                            <p class="text-white-50 fs-5 mb-0">Add, edit, and manage your product catalog</p>
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <i class="fas fa-cogs fa-5x text-white opacity-75 pulse"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Bar -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-lg rounded-4 fade-in-up" style="animation-delay: 0.1s;">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-0 fw-bold text-primary">
+                                <i class="fas fa-list me-2"></i>
+                                Product Catalog
+                            </h5>
+                            <small class="text-muted">Total products: {{ products|length }}</small>
+                        </div>
+                        <a href="{% url 'admin_products:create' %}" class="btn btn-primary btn-lg px-4 py-3 fw-bold">
+                            <i class="fas fa-plus me-2"></i>
+                            Create New Product
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Products Table -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden fade-in-up" style="animation-delay: 0.2s;">
+                <div class="card-body p-0">
+                    {% if products %}
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th class="px-4 py-3">Product Details</th>
+                                    <th class="px-4 py-3 text-center">Price</th>
+                                    <th class="px-4 py-3 text-center">Stock</th>
+                                    <th class="px-4 py-3 text-center">Status</th>
+                                    <th class="px-4 py-3 text-center">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for p in products %}
+                                <tr>
+                                    <td class="px-4 py-3">
+                                        <div class="d-flex align-items-center">
+                                            {% if p.image_url %}
+                                                <div class="me-3">
+                                                    <img src="{{ p.image_url.url }}" alt="{{ p.name }}" class="rounded-3" style="width: 50px; height: 50px; object-fit: cover;">
+                                                </div>
+                                            {% else %}
+                                                <div class="rounded-circle p-2 me-3" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                                                    <i class="fas fa-box text-white"></i>
+                                                </div>
+                                            {% endif %}
+                                            <div>
+                                                <h6 class="fw-bold mb-1">{{ p.name }}</h6>
+                                                <small class="text-muted">ID: {{ p.product_id }}</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-3 text-center">
+                                        <span class="badge bg-success fs-6">${{ p.price }}</span>
+                                    </td>
+                                    <td class="px-4 py-3 text-center">
+                                        {% if p.stock_quantity > 10 %}
+                                            <span class="badge bg-success">{{ p.stock_quantity }}</span>
+                                        {% elif p.stock_quantity > 0 %}
+                                            <span class="badge bg-warning">{{ p.stock_quantity }}</span>
+                                        {% else %}
+                                            <span class="badge bg-danger">{{ p.stock_quantity }}</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="px-4 py-3 text-center">
+                                        {% if p.stock_quantity > 0 %}
+                                            <span class="badge bg-success">Available</span>
+                                        {% else %}
+                                            <span class="badge bg-danger">Out of Stock</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="px-4 py-3 text-center">
+                                        <div class="btn-group" role="group">
+                                            <a href="{% url 'admin_products:edit' p.product_id %}" class="btn btn-outline-primary btn-sm">
+                                                <i class="fas fa-edit me-1"></i>Edit
+                                            </a>
+                                            <a href="{% url 'admin_products:delete' p.product_id %}" class="btn btn-outline-danger btn-sm">
+                                                <i class="fas fa-trash me-1"></i>Delete
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-5">
+                        <i class="fas fa-box-open fa-4x text-muted mb-3"></i>
+                        <h4 class="text-muted fw-bold">No Products Found</h4>
+                        <p class="text-muted">Start by creating your first product</p>
+                        <a href="{% url 'admin_products:create' %}" class="btn btn-primary btn-lg mt-3">
+                            <i class="fas fa-plus me-2"></i>
+                            Create First Product
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+    opacity: 0;
+}
+
+.table th {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    font-weight: 600;
+}
+
+.table td {
+    border: none;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.table tbody tr:hover {
+    background: rgba(102, 126, 234, 0.05);
+}
+
+.badge {
+    font-size: 0.875rem;
+    padding: 0.5rem 0.75rem;
+}
+
+.btn-outline-primary {
+    border: 2px solid #667eea;
+    color: #667eea;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-primary:hover {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+.btn-outline-danger {
+    border: 2px solid #f5576c;
+    color: #f5576c;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-danger:hover {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(245, 87, 108, 0.4);
+}
+</style>
+{% endblock %}

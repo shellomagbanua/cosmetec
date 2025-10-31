@@ -1,0 +1,203 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard - Cosmitec{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <!-- Welcome Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden fade-in-up">
+                <div class="card-body p-5" style="background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h1 class="text-white fw-bold mb-3">
+                                <i class="fas fa-crown me-3"></i>
+                                Admin Dashboard
+                            </h1>
+                            <p class="text-white-50 fs-5 mb-0">Manage your Cosmitec platform</p>
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <i class="fas fa-shield-alt fa-5x text-white opacity-75 pulse"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row mb-5">
+        <div class="col-12 col-md-6 col-xl-3 mb-4">
+            <div class="card border-0 shadow-lg h-100 fade-in-up" style="animation-delay: 0.1s;">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center">
+                        <div class="rounded-circle p-3 me-3" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <i class="fas fa-box fa-2x text-white"></i>
+                        </div>
+                        <div>
+                            <h6 class="text-muted mb-1 fw-medium">Total Products</h6>
+                            <h4 class="mb-0 fw-bold text-primary">{{ total_products|default:"0" }}</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-12 col-md-6 col-xl-3 mb-4">
+            <div class="card border-0 shadow-lg h-100 fade-in-up" style="animation-delay: 0.2s;">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center">
+                        <div class="rounded-circle p-3 me-3" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                            <i class="fas fa-shopping-cart fa-2x text-white"></i>
+                        </div>
+                        <div>
+                            <h6 class="text-muted mb-1 fw-medium">Total Orders</h6>
+                            <h4 class="mb-0 fw-bold text-info">{{ total_orders|default:"0" }}</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-xl-3 mb-4">
+            <div class="card border-0 shadow-lg h-100 fade-in-up" style="animation-delay: 0.3s;">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center">
+                        <div class="rounded-circle p-3 me-3" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                            <i class="fas fa-users fa-2x text-white"></i>
+                        </div>
+                        <div>
+                            <h6 class="text-muted mb-1 fw-medium">Total Users</h6>
+                            <h4 class="mb-0 fw-bold text-success">{{ total_users|default:"0" }}</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-xl-3 mb-4">
+            <div class="card border-0 shadow-lg h-100 fade-in-up" style="animation-delay: 0.4s;">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center">
+                        <div class="rounded-circle p-3 me-3" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                            <i class="fas fa-exclamation-triangle fa-2x text-white"></i>
+                        </div>
+                        <div>
+                            <h6 class="text-muted mb-1 fw-medium">Allergy Reports</h6>
+                            <h4 class="mb-0 fw-bold text-danger">{{ allergy_reports|default:"0" }}</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Management Actions -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden fade-in-up" style="animation-delay: 0.5s;">
+                <div class="card-header bg-white py-4">
+                    <h3 class="mb-0 fw-bold text-primary">
+                        <i class="fas fa-cogs me-2"></i>
+                        Management Tools
+                    </h3>
+                </div>
+                <div class="card-body p-5">
+                    <div class="row g-4">
+                        <div class="col-md-6 col-lg-3">
+                            <a href="/admin/products/" class="text-decoration-none">
+                                <div class="p-4 rounded-4 text-center h-100 action-card" style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%); border: 2px solid rgba(102, 126, 234, 0.2); transition: all 0.3s ease;">
+                                    <i class="fas fa-box fa-3x text-primary mb-3"></i>
+                                    <h5 class="fw-bold text-primary mb-2">Manage Products</h5>
+                                    <p class="text-muted mb-0">Add, edit, and manage products</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <a href="/admin/allergies/report/" class="text-decoration-none">
+                                <div class="p-4 rounded-4 text-center h-100 action-card" style="background: linear-gradient(135deg, rgba(240, 147, 251, 0.1) 0%, rgba(245, 87, 108, 0.1) 100%); border: 2px solid rgba(240, 147, 251, 0.2); transition: all 0.3s ease;">
+                                    <i class="fas fa-exclamation-triangle fa-3x text-danger mb-3"></i>
+                                    <h5 class="fw-bold text-danger mb-2">Allergy Reports</h5>
+                                    <p class="text-muted mb-0">View allergy incident reports</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <a href="{% url 'admin_users:list' %}" class="text-decoration-none">
+                                <div class="p-4 rounded-4 text-center h-100 action-card" style="background: linear-gradient(135deg, rgba(79, 172, 254, 0.1) 0%, rgba(0, 242, 254, 0.1) 100%); border: 2px solid rgba(79, 172, 254, 0.2); transition: all 0.3s ease;">
+                                    <i class="fas fa-users fa-3x text-info mb-3"></i>
+                                    <h5 class="fw-bold text-info mb-2">Manage Users</h5>
+                                    <p class="text-muted mb-0">User management and permissions</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <a href="{% url 'admin_products:feedback_list' %}" class="text-decoration-none">
+                                <div class="p-4 rounded-4 text-center h-100 action-card" style="background: linear-gradient(135deg, rgba(67, 233, 123, 0.1) 0%, rgba(56, 249, 215, 0.1) 100%); border: 2px solid rgba(67, 233, 123, 0.2); transition: all 0.3s ease;">
+                                    <i class="fas fa-comments fa-3x text-success mb-3"></i>
+                                    <h5 class="fw-bold text-success mb-2">Product Feedback</h5>
+                                    <p class="text-muted mb-0">Review customer feedback</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.action-card:hover {
+    transform: translateY(-8px) !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15) !important;
+    border-color: rgba(102, 126, 234, 0.4) !important;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+    opacity: 0;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+</style>
+
+<script>
+// Add hover effects to action cards
+document.addEventListener('DOMContentLoaded', function() {
+    const actionCards = document.querySelectorAll('.action-card');
+    
+    actionCards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-8px)';
+            this.style.boxShadow = '0 20px 40px rgba(0, 0, 0, 0.15)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+            this.style.boxShadow = 'none';
+        });
+    });
+});
+</script>
+{% endblock %}

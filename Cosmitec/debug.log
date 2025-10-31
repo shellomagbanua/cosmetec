@@ -1,0 +1,18 @@
+ERROR 2025-10-24 16:08:56,714 views 30172 39220 Global Checkout Error: Unexpected error in checkout view
+Traceback (most recent call last):
+  File "E:\Kupal swords\Shello\Cosmitec\orders\views.py", line 95, in checkout
+    logger.info(f"Processing checkout for user {request.user.id}")
+                                                ^^^^^^^^^^^^^^^
+  File "E:\Kupal swords\Shello\Cosmitec\.venv\Lib\site-packages\django\utils\functional.py", line 268, in inner
+    return func(_wrapped, *args)
+AttributeError: 'User' object has no attribute 'id'
+
+ERROR 2025-10-24 16:09:16,934 views 30172 39220 Global Checkout Error: Unexpected error in checkout view
+Traceback (most recent call last):
+  File "E:\Kupal swords\Shello\Cosmitec\orders\views.py", line 95, in checkout
+    logger.info(f"Processing checkout for user {request.user.id}")
+                                                ^^^^^^^^^^^^^^^
+  File "E:\Kupal swords\Shello\Cosmitec\.venv\Lib\site-packages\django\utils\functional.py", line 268, in inner
+    return func(_wrapped, *args)
+AttributeError: 'User' object has no attribute 'id'
+

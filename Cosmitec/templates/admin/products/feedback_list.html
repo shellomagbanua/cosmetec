@@ -1,0 +1,244 @@
+{% extends 'base.html' %}
+
+{% block title %}Product Feedback - Admin - Cosmitec{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <!-- Header Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden fade-in-up">
+                <div class="card-body p-5" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h1 class="text-white fw-bold mb-3">
+                                <i class="fas fa-comments me-3"></i>
+                                Product Feedback
+                            </h1>
+                            <p class="text-white-50 fs-5 mb-0">Monitor customer feedback and allergy incidents</p>
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <i class="fas fa-chart-line fa-5x text-white opacity-75 pulse"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row mb-5">
+        <div class="col-12 col-md-6 col-xl-3 mb-4">
+            <div class="card border-0 shadow-lg h-100 fade-in-up" style="animation-delay: 0.1s;">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center">
+                        <div class="rounded-circle p-3 me-3" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                            <i class="fas fa-comments fa-2x text-white"></i>
+                        </div>
+                        <div>
+                            <h6 class="text-muted mb-1 fw-medium">Total Feedback</h6>
+                            <h4 class="mb-0 fw-bold text-danger">{{ feedbacks|length }}</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-12 col-md-6 col-xl-3 mb-4">
+            <div class="card border-0 shadow-lg h-100 fade-in-up" style="animation-delay: 0.2s;">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center">
+                        <div class="rounded-circle p-3 me-3" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                            <i class="fas fa-exclamation-triangle fa-2x text-white"></i>
+                        </div>
+                        <div>
+                            <h6 class="text-muted mb-1 fw-medium">Allergy Incidents</h6>
+                            <h4 class="mb-0 fw-bold text-danger">{{ feedbacks|length|add:"-1" }}</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-xl-3 mb-4">
+            <div class="card border-0 shadow-lg h-100 fade-in-up" style="animation-delay: 0.3s;">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center">
+                        <div class="rounded-circle p-3 me-3" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                            <i class="fas fa-star fa-2x text-white"></i>
+                        </div>
+                        <div>
+                            <h6 class="text-muted mb-1 fw-medium">Avg Rating</h6>
+                            <h4 class="mb-0 fw-bold text-success">4.2</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-xl-3 mb-4">
+            <div class="card border-0 shadow-lg h-100 fade-in-up" style="animation-delay: 0.4s;">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center">
+                        <div class="rounded-circle p-3 me-3" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                            <i class="fas fa-clock fa-2x text-white"></i>
+                        </div>
+                        <div>
+                            <h6 class="text-muted mb-1 fw-medium">Recent</h6>
+                            <h4 class="mb-0 fw-bold text-info">{{ feedbacks|length|add:"-1" }}</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Feedback Table -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden fade-in-up" style="animation-delay: 0.5s;">
+                <div class="card-header bg-white py-4">
+                    <h3 class="mb-0 fw-bold text-primary">
+                        <i class="fas fa-list me-2"></i>
+                        Customer Feedback
+                    </h3>
+                </div>
+                <div class="card-body p-0">
+                    {% if feedbacks %}
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th class="px-4 py-3">Product</th>
+                                    <th class="px-4 py-3 text-center">Allergy</th>
+                                    <th class="px-4 py-3 text-center">Date</th>
+                                    <th class="px-4 py-3 text-center">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for feedback in feedbacks %}
+                                <tr>
+                                    <td class="px-4 py-3">
+                                        <div class="d-flex align-items-center">
+                                            <div class="rounded-circle p-2 me-3" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                                                <i class="fas fa-box text-white"></i>
+                                            </div>
+                                            <div>
+                                                <a href="{% url 'products:detail' feedback.product.product_id %}" class="text-decoration-none">
+                                                    <h6 class="fw-bold mb-1 text-primary">{{ feedback.product.name }}</h6>
+                                                </a>
+                                                <small class="text-muted">ID: {{ feedback.product.product_id }}</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-3 text-center">
+                                        {% if feedback.reported_allergy_incident %}
+                                        <span class="badge bg-danger fs-6">
+                                            <i class="fas fa-exclamation-triangle me-1"></i>
+                                            Yes
+                                        </span>
+                                        {% else %}
+                                        <span class="badge bg-success fs-6">
+                                            <i class="fas fa-check me-1"></i>
+                                            No
+                                        </span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="px-4 py-3 text-center">
+                                        <small class="text-muted">{{ feedback.created_at|date:"M d, Y" }}</small>
+                                    </td>
+                                    <td class="px-4 py-3 text-center">
+                                        <a href="{% url 'admin_products:feedback_detail' feedback.feedback_id %}" class="btn btn-outline-primary btn-sm">
+                                            <i class="fas fa-eye me-1"></i>
+                                            View Details
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="4" class="text-center py-5">
+                                        <i class="fas fa-info-circle fa-4x text-muted mb-3"></i>
+                                        <h4 class="text-muted fw-bold">No Feedback Found</h4>
+                                        <p class="text-muted">No customer feedback has been submitted yet</p>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-5">
+                        <i class="fas fa-comments-slash fa-4x text-muted mb-3"></i>
+                        <h4 class="text-muted fw-bold">No Feedback Available</h4>
+                        <p class="text-muted">No customer feedback has been submitted yet</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+    opacity: 0;
+}
+
+.table th {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    border: none;
+    font-weight: 600;
+}
+
+.table td {
+    border: none;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.table tbody tr:hover {
+    background: rgba(240, 147, 251, 0.05);
+}
+
+.badge {
+    font-size: 0.875rem;
+    padding: 0.5rem 0.75rem;
+}
+
+.btn-outline-primary {
+    border: 2px solid #f093fb;
+    color: #f093fb;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-primary:hover {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(240, 147, 251, 0.4);
+}
+</style>
+{% endblock %}

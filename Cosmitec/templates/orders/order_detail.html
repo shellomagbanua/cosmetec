@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Order #{{ order.pk }} - Cosmitec{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white">
+            <div class="d-flex align-items-center justify-content-between">
+                <h4 class="mb-0">
+                    <i class="fas fa-shopping-bag text-primary me-2"></i>Order Details
+                </h4>
+                <a href="{% url 'orders:history' %}" class="btn btn-outline-secondary btn-sm">
+                    <i class="fas fa-arrow-left me-1"></i>Back to Orders
+                </a>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="mb-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="mb-1">Order #{{ order.pk }}</h5>
+                        <p class="text-muted mb-0">Placed on {{ order.order_date|date:"F j, Y" }}</p>
+                    </div>
+                    <span class="badge bg-success">{{ order.status }}</span>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <h6 class="mb-3">Items Ordered</h6>
+                {% for item in order.items.all %}
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-md-2">
+                                {% if item.product.image %}
+                                    <img src="{{ item.product.image.url }}" class="img-fluid rounded" alt="{{ item.product.name }}">
+                                {% else %}
+                                    <div class="bg-light rounded d-flex align-items-center justify-content-center" style="height: 100px">
+                                        <i class="fas fa-box text-muted fa-2x"></i>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <h6 class="mb-2">{{ item.product.name }}</h6>
+                                {% if item.product.description %}
+                                    <p class="text-muted small mb-2">{{ item.product.description|truncatechars:150 }}</p>
+                                {% endif %}
+                                <div class="d-flex gap-2">
+                                    <span class="badge bg-info">
+                                        <i class="fas fa-box me-1"></i>Qty: {{ item.quantity }}
+                                    </span>
+                                    <span class="badge bg-primary">
+                                        <i class="fas fa-tag me-1"></i>${{ item.unit_price|floatformat:2 }} each
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="col-md-2 text-md-end">
+                                <div class="mb-2">
+                                    <strong>${{ item.unit_price|floatformat:2 }}</strong>
+                                </div>
+                            </div>
+                            <div class="col-md-2 text-md-end">
+                                {% if not item.has_feedback %}
+                                    <a href="{% url 'orders:leave_feedback' item.product.pk %}" 
+                                       class="btn btn-outline-primary btn-sm">
+                                        <i class="fas fa-star me-1"></i>Leave Feedback
+                                    </a>
+                                {% else %}
+                                    <span class="badge bg-success">
+                                        <i class="fas fa-check-circle me-1"></i>Feedback Submitted
+                                    </span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h6 class="card-title mb-3">Shipping Address</h6>
+                            <address class="mb-0">
+                                {{ order.shipping_full_name }}<br>
+                                {{ order.shipping_address }}<br>
+                                {{ order.shipping_city }}, {{ order.shipping_state }} {{ order.shipping_zip_code }}
+                            </address>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h6 class="card-title mb-3">Order Summary</h6>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Subtotal</span>
+                                <strong>${{ order.total_amount|floatformat:2 }}</strong>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Shipping</span>
+                                <strong>Free</strong>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between">
+                                <span class="h6">Total</span>
+                                <span class="h5 mb-0">${{ order.total_amount|floatformat:2 }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
